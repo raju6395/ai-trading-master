@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trading Master</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#243750;--muted:#91a4bd;--text:#eef5ff;--green:#27d69a;--red:#ff657a;--gold:#ffc86b;--blue:#69aaff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#07101d,#0b1830 60%,#08111f);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid var(--line);background:#081321dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#20d6a0,#397dff);display:grid;place-items:center;color:#061321;font-weight:900}
+.pill{border:1px solid #31506b;color:#a9c6e5;border-radius:30px;padding:6px 11px;font-size:12px}
+main{max-width:1400px;margin:auto;padding:28px 5% 60px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.eyebrow{color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:7px 0}p{color:var(--muted);margin:6px 0}.notice{background:#2b2416;border:1px solid #68512b;color:#ffdfa4;padding:12px 15px;border-radius:12px;margin:18px 0 22px;font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:16px;margin-bottom:18px}select,input,button{font:inherit;color:var(--text);background:#0a1728;border:1px solid #2a405c;border-radius:9px;padding:10px 12px}select{min-width:145px}button{cursor:pointer;background:#173451}button:hover{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:18px}.card{background:linear-gradient(160deg,#112139,#0e1b2e);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.card h2{font-size:16px;margin:0 0 12px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.chart-wrap{height:510px;border-radius:10px;overflow:hidden;background:#0b1727}.chart-wrap iframe{width:100%;height:100%;border:0}
+.signal{display:flex;align-items:center;justify-content:space-between;padding:13px;background:#0a1728;border:1px solid #2a405c;border-radius:12px;margin-bottom:12px}.signal strong{font-size:20px}.wait{color:var(--gold)}.muted{color:var(--muted);font-size:12px}.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #22364d}.metric:last-child{border:0}.tag{font-size:11px;color:#b7c9dc;background:#1a3049;border-radius:20px;padding:4px 8px}
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field input{width:100%}.result{background:#0a1728;border-radius:10px;padding:12px;margin-top:12px}.result b{color:var(--green);font-size:20px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.steps{padding-left:20px;color:#c5d4e5}.steps li{margin:7px 0}.footer{text-align:center;color:#7288a3;font-size:12px;padding:25px 0}
+@media(max-width:850px){.grid,.bottom{grid-template-columns:1fr}.intro{display:block}.chart-wrap{height:430px}header{padding:14px 4%}main{padding:22px 4%}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">AI</div>AI TRADING MASTER</div><span class="pill">ENGLISH EDITION · STARTER</span></header>
+<main>
+ <section class="intro"><div><div class="eyebrow">Market analysis workspace</div><h1>Trade with a plan.<br>Not with a guess.</h1><p>Charts, risk planning and a disciplined signal workflow in one place.</p></div><span class="pill">Paper-trading first</span></section>
+ <div class="notice"><b>Important:</b> This starter website does not promise profits or 100% accuracy. BUY / SELL signals are intentionally disabled until a reliable, permitted market-data feed and a tested strategy are connected. Never treat demo values as live trade advice.</div>
+ <div class="toolbar">
+  <select id="market" aria-label="Market"><option value="BINANCE:BTCUSDT">Crypto · BTC/USDT</option><option value="OANDA:XAUUSD">Gold · XAU/USD</option><option value="OANDA:EURUSD">Forex · EUR/USD</option><option value="NASDAQ:AAPL">US stock · Apple</option><option value="NASDAQ:NDX">US index · Nasdaq 100</option><option value="NSE:NIFTY">India · NIFTY 50</option><option value="NSE:RELIANCE">India · Reliance</option></select>
+  <select id="timeframe" aria-label="Timeframe"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="240">4 hours</option><option value="D">1 day</option><option value="W">1 week</option></select>
+  <button id="refresh">Update chart</button>
+ </div>
+ <div class="grid">
+  <section class="card"><div class="chart-head"><h2>Market chart</h2><span class="tag" id="symbolLabel">BINANCE:BTCUSDT</span></div>
+   <div class="chart-wrap"><iframe id="chart" title="TradingView market chart" loading="lazy" referrerpolicy="no-referrer" src=""></iframe></div>
+   <p class="muted">Chart is provided by TradingView. Availability, exchange coverage and quote delays depend on the provider.</p>
+  </section>
+  <aside class="card">
+   <h2>AI signal desk</h2>
+   <div class="signal"><div><div class="muted">Current status</div><strong class="wait">WAIT / NOT CONNECTED</strong></div><span class="tag">Safe mode</span></div>
+   <div class="metric"><span>Entry price</span><b>Not available</b></div>
+   <div class="metric"><span>Stop loss</span><b>Not available</b></div>
+   <div class="metric"><span>Take profit</span><b>Not available</b></div>
+   <div class="metric"><span>Signal confidence</span><b>Not measured</b></div>
+   <p class="muted" style="margin-top:14px">No live signal is generated in this starter version. A chart alone is not enough to calculate a reliable entry, stop-loss or target.</p>
+  </aside>
+ </div>
+ <div class="bottom">
+  <section class="card"><h2>Position risk calculator</h2><p class="muted">Plan a hypothetical trade. This calculator does not place orders.</p>
+   <div class="calcgrid">
+    <div class="field"><label>Account balance</label><input id="balance" type="number" min="0" value="1000"></div>
+    <div class="field"><label>Risk per trade (%)</label><input id="risk" type="number" min="0" max="100" step=".1" value="1"></div>
+    <div class="field"><label>Entry price</label><input id="entry" type="number" min="0" step="any" placeholder="e.g. 100"></div>
+    <div class="field"><label>Stop-loss price</label><input id="stop" type="number" min="0" step="any" placeholder="e.g. 98"></div>
+   </div>
+   <div class="result"><div class="muted">Maximum planned loss</div><b id="riskCash">10.00</b><div class="muted" id="units">Enter entry and stop-loss prices to estimate position size.</div></div>
+  </section>
+  <section class="card"><h2>How to use this website</h2>
+   <ol class="steps"><li>Select a market from the dropdown.</li><li>Select a timeframe that matches your trading plan.</li><li>Use the chart to study price action and indicators.</li><li>Calculate your risk before considering any trade.</li><li>Record every hypothetical signal and outcome in a paper-trading journal.</li></ol>
+   <p class="muted">Scalping, intraday and swing trading need different rules. Test each timeframe separately before using real money.</p>
+  </section>
+ </div>
+ <section class="card" style="margin-top:18px"><h2>What is needed to activate real analysis?</h2><p>A market-data source with permission for the markets you choose, a backend to process incoming prices, a documented strategy, historical backtesting, and ongoing paper-trading results. Free data sources have limits; some real-time feeds require a paid plan or exchange licence. This starter page does not connect a broker or execute trades.</p></section>
+ <div class="footer">AI Trading Master · Educational starter project · Not financial advice</div>
+</main>
+<script>
+const chart=document.getElementById('chart'), market=document.getElementById('market'), tf=document.getElementById('timeframe');
+function loadChart(){
+ const symbol=market.value, interval=tf.value;
+ document.getElementById('symbolLabel').textContent=symbol;
+ const params=new URLSearchParams({symbol, interval, hide_side_toolbar:'0', allow_symbol_change:'1', saveimage:'0', toolbarbg:'#0b1727', theme:'dark', style:'1', timezone:'Asia/Kolkata', withdateranges:'1', details:'1', hotlist:'0', calendar:'0', studies:'RSI@tv-basicstudies,MACD@tv-basicstudies,Volume@tv-basicstudies', locale:'en'});
+ chart.src='https://s.tradingview.com/widgetembed/?'+params.toString();
+}
+document.getElementById('refresh').addEventListener('click',loadChart);
+market.addEventListener('change',loadChart);tf.addEventListener('change',loadChart);loadChart();
+function calc(){
+ const b=Number(document.getElementById('balance').value), r=Number(document.getElementById('risk').value), e=Number(document.getElementById('entry').value), s=Number(document.getElementById('stop').value);
+ const cash=b*r/100;document.getElementById('riskCash').textContent=Number.isFinite(cash)?cash.toFixed(2):'—';
+ const valid=b>0&&r>0&&r<=100&&e>0&&s>0&&e!==s;
+ document.getElementById('units').textContent=valid?'Approximate units (before fees, slippage and contract rules): '+(cash/Math.abs(e-s)).toFixed(6):'Enter valid entry and stop-loss prices to estimate position size.';
+}
+['balance','risk','entry','stop'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body></html>
